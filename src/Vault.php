@@ -390,6 +390,27 @@ class Vault
     }
 
     /**
+     * The other pages of the folder a page opens, itself its `index.md` or its
+     * `README.md`: the releases of a changelog. Read from the disk in every
+     * discovery mode.
+     *
+     * @return array<int, Page>
+     */
+    public function folderPages(Page $page, ?string $language = null, ?string $version = null): array
+    {
+        $isFolderPage = fn (Page $candidate): bool => in_array(strtolower(basename($candidate->getPath())), ['index.md', 'readme.md'], true);
+
+        if (! $isFolderPage($page)) {
+            return [];
+        }
+
+        return array_values(array_filter(
+            $this->scanner($language, $version)->scanPages(),
+            fn (Page $candidate): bool => dirname($candidate->getPath()) === dirname($page->getPath()) && ! $isFolderPage($candidate),
+        ));
+    }
+
+    /**
      * Collect all page slugs across all possible tabs/versions.
      *
      * @return array<int, string>

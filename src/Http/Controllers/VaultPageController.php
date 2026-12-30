@@ -6,7 +6,9 @@ namespace Meetplume\Plume\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Meetplume\Plume\Changelog;
 use Meetplume\Plume\Enums\PageAction;
+use Meetplume\Plume\Frontmatter;
 use Meetplume\Plume\Inertia\PlumeInertia;
 use Meetplume\Plume\Inertia\PlumeInertiaResponse;
 use Meetplume\Plume\InterfaceTexts;
@@ -108,12 +110,16 @@ class VaultPageController
         // Assets and relative links resolve from the folder of the page's file,
         // inside its language and version folders.
         $pageDir = dirname($page->getPath());
-        $folder = implode('/', array_filter([$page->getLanguage() ?? $language, $version, $pageDir === '.' ? null : trim($pageDir, '/')]));
 
-        $props['contentAssetBase'] = '/'.$prefix.'/_content'.($folder === '' ? '' : '/'.$folder);
+        $props['contentAssetBase'] = $this->contentAssetBase($prefix, $page, $language, $version);
         $props['pageBaseUrl'] = $this->buildPageHref($prefix, $pageDir === '.' ? '/' : trim($pageDir, '/'), $language, $version, $tab);
         $props['pageActions'] = array_map(fn (PageAction $action): string => $action->value, array_values($vault->pageActions()));
         $props['markdownUrl'] = '/'.VaultRouter::markdownUri($request->path());
+
+        if ($layout === 'changelog') {
+            $changelog = new Changelog($vault, $page, $language, $version);
+            $props = [...$props, ...$this->changelogProps($request, $changelog, $pageProps['content'], $prefix, $language, $version)];
+        }
 
         if (! empty($pageProps['meta']['sections'])) {
             $props['sections'] = $pageProps['meta']['sections'];
@@ -180,6 +186,62 @@ class VaultPageController
         $inertia->setRootView('plume::app');
 
         return $inertia->render($component, $props);
+    }
+
+    /**
+     * Images resolve from the folder of the page's file, inside its language and version folders.
+     */
+    private function contentAssetBase(string $prefix, Page $page, ?string $language, ?string $version): string
+    {
+        $pageDir = dirname($page->getPath());
+        $folder = implode('/', array_filter([$page->getLanguage() ?? $language, $version, $pageDir === '.' ? null : trim($pageDir, '/')]));
+
+        return '/'.$prefix.'/_content'.($folder === '' ? '' : '/'.$folder);
+    }
+
+    /**
+     * The releases of a changelog, a few at a time. None for a page that has no
+     * release files next to it: its own Markdown is then the changelog.
+     *
+     * @return array<string, mixed>
+     */
+    private function changelogProps(
+        Request $request,
+        Changelog $changelog,
+        string $content,
+        string $prefix,
+        ?string $language,
+        ?string $version,
+    ): array {
+        $releases = $changelog->releases($request);
+
+        if ($releases === []) {
+            return [];
+        }
+
+        $chunks = array_chunk($releases, Changelog::PER_PAGE);
+        $number = (int) $request->query('page', '1');
+
+        abort_unless(isset($chunks[$number - 1]), 404);
+
+        $href = fn (int $number): string => '/'.trim($request->path(), '/').($number === 1 ? '' : '?page='.$number);
+        $name = fn (array $release): array => ['title' => $release['title'], 'date' => $release['date'], 'version' => $release['version']];
+
+        return [
+            'content' => Frontmatter::withoutTitle($content),
+            'releases' => array_map(fn (array $release): array => [
+                'id' => $release['id'],
+                ...$name($release),
+                'content' => $release['content'],
+                'contentAssetBase' => $this->contentAssetBase($prefix, $release['page'], $language, $version),
+            ], $chunks[$number - 1]),
+            'newer' => isset($chunks[$number - 2])
+                ? ['release' => $name($chunks[$number - 2][count($chunks[$number - 2]) - 1]), 'href' => $href($number - 1)]
+                : null,
+            'older' => isset($chunks[$number])
+                ? ['release' => $name($chunks[$number][0]), 'href' => $href($number + 1)]
+                : null,
+        ];
     }
 
     /**

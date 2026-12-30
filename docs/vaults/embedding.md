@@ -34,6 +34,9 @@ another one with `scale`:
 
 Code blocks and callouts keep their own size.
 
+A [changelog](/docs/authoring/changelog) page shows its ten latest releases, the date above
+the changes: a “What's new” dialog needs only the frame.
+
 ## Inside the frame
 
 - The reader moves from page to page inside the frame. These visits replace the

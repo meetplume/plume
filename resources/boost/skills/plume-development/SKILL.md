@@ -98,6 +98,7 @@ group_label: Guides
 | `description`               | The page's meta description.                                                                                     |
 | `order`                     | Position in its group, lowest first. A group sorts by its lowest page.                                           |
 | `group_label`, `group_icon` | The group's label and Lucide icon (Auto discovery), read from the folder's first file: repeat them on each page. |
+| `layout`                    | A layout for this page only, such as `changelog`.                                                                |
 | `slug`, `hidden`            | Another URL segment; served but left out of the sidebar.                                                         |
 | Any other key               | Free for `canSeePage()` (say `feature:` or `permission:`).                                                       |
 
@@ -129,6 +130,10 @@ See [the setup](../getting-started/installation.md#requirements).
 ```
 
 **Code blocks** are rendered by Expressive Code: ` ```php title="routes/web.php" {3-5} `, and `wrap` to wrap long lines. Raw HTML, inline SVG included, is rendered.
+
+## Changelog
+
+A folder whose `index.md` has `layout: changelog` is a changelog: each other file of the folder is a release, latest `date` first, ten per page. A release takes a `version` and a `date`, or a `title` such as "December 2026" for monthly notes, then its changes under `## Added`, `## Fixed`… With Auto discovery, add `hidden: true` to the releases to keep them out of the sidebar. In Manual, set the layout on the page: `Page::make('changelog/index')->slug('changelog')->layout('changelog')`.
 
 ## Embedding a page in the app
 

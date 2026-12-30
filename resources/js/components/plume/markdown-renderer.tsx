@@ -168,9 +168,11 @@ export interface PlumePageContext {
 interface MarkdownRendererProps {
     page: PlumePageContext;
     className?: string;
+    /** Before the ids of the headings, when a page holds several documents with the same ones. */
+    headingIdPrefix?: string;
 }
 
-export function MarkdownRenderer({ page, className }: MarkdownRendererProps) {
+export function MarkdownRenderer({ page, className, headingIdPrefix = '' }: MarkdownRendererProps) {
     const containerRef = useRef<HTMLDivElement>(null);
     const renderedContent = useRef<string | null>(null);
     // The last HTML shown, for the scroll to the address's anchor.
@@ -230,13 +232,13 @@ export function MarkdownRenderer({ page, className }: MarkdownRendererProps) {
 
             return pipeline
                 .use(rehypeScrollableTables)
-                .use(rehypeSlug)
+                .use(rehypeSlug, { prefix: headingIdPrefix })
                 .use(rehypeExternalLinks, { target: '_blank', rel: ['noopener', 'noreferrer'] })
                 .use(rehypeStringify);
         };
 
         return { text: build(false), highlighted: build(true) };
-    }, [codeThemeLight, codeThemeDark, page.contentAssetBase, page.pageBaseUrl, locale, t]);
+    }, [codeThemeLight, codeThemeDark, page.contentAssetBase, page.pageBaseUrl, headingIdPrefix, locale, t]);
 
     // Highlighting the code holds the main thread for most of the rendering
     // time: a new page paints its text first. A theme change keeps the page

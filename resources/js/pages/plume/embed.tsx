@@ -1,3 +1,4 @@
+import { type ChangelogRelease, Changelog } from '@/components/plume/changelog';
 import { type PlumePageContext, MarkdownRenderer } from '@/components/plume/markdown-renderer';
 import { useDarkMode } from '@/hooks/use-dark-mode';
 import { type EmbedScale, embedScale, followLinksFromFrame, tellHost } from '@/lib/embed';
@@ -14,6 +15,7 @@ const PROSE_SIZES: Record<EmbedScale, string> = {
 
 interface EmbeddedPageProps extends PlumePageContext {
     vault?: { prefix: string };
+    releases?: ChangelogRelease[];
 }
 
 /** Any page opened with `?embed`, whatever its layout: its content alone. */
@@ -33,9 +35,15 @@ export default function EmbeddedPage(page: EmbeddedPageProps) {
         <>
             <Head>{title && <title>{title}</title>}</Head>
             {/* No sticky header above the headings: an anchor lands at the top of the frame. */}
-            <article className={cn('prose max-w-none px-6 py-6 dark:prose-invert [&_:is(h2,h3,h4)]:scroll-mt-6', PROSE_SIZES[embedScale])}>
-                <MarkdownRenderer page={page} />
-            </article>
+            {page.releases ? (
+                <main className="px-6 pt-6">
+                    <Changelog page={page} releases={page.releases} proseSize={PROSE_SIZES[embedScale]} />
+                </main>
+            ) : (
+                <article className={cn('prose max-w-none px-6 py-6 dark:prose-invert [&_:is(h2,h3,h4)]:scroll-mt-6', PROSE_SIZES[embedScale])}>
+                    <MarkdownRenderer page={page} />
+                </article>
+            )}
         </>
     );
 }
