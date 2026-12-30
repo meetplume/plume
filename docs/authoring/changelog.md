@@ -31,6 +31,10 @@ In [Manual discovery](/docs/vaults/discovery), set the layout on the page instea
 Page::make('changelog/index')->slug('changelog')->layout('changelog');
 ```
 
+A `docs`, `wiki` or `api` vault that lists the page in its sidebar keeps the sidebar around
+it. Left out of the sidebar, with `hidden: true` for instance, the page stands on its own,
+full width.
+
 ## A release
 
 ```md

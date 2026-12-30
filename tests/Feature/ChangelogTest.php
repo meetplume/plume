@@ -100,3 +100,23 @@ it('serves a changelog written in a single file as it is', function (): void {
     expect($props)->not->toHaveKey('releases')
         ->and($props['content'])->toContain('One file.');
 });
+
+it('keeps the sidebar of the documentation that lists it', function (): void {
+    expect(changelogProps('/product/changelog')['sidebar'])->toBeTrue();
+});
+
+it('stands on its own when the sidebar does not list it', function (): void {
+    expect(changelogProps('/product/months')['sidebar'])->toBeFalse();
+});
+
+it('knows which vaults have a sidebar', function (string $layout, bool $sidebar): void {
+    $vault = new class($layout) extends ChangelogTestVault
+    {
+        public function __construct(string $layout)
+        {
+            $this->layout = $layout;
+        }
+    };
+
+    expect($vault->hasSidebar())->toBe($sidebar);
+})->with([['docs', true], ['wiki', true], ['api', true], ['page', false], ['blog', false], ['changelog', false]]);

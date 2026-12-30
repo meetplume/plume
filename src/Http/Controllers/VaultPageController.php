@@ -119,6 +119,7 @@ class VaultPageController
         if ($layout === 'changelog') {
             $changelog = new Changelog($vault, $page, $language, $version);
             $props = [...$props, ...$this->changelogProps($request, $changelog, $pageProps['content'], $prefix, $language, $version)];
+            $props['sidebar'] = $vault->hasSidebar() && $this->isListed($navigation, $page);
         }
 
         if (! empty($pageProps['meta']['sections'])) {
@@ -242,6 +243,22 @@ class VaultPageController
                 ? ['release' => $name($chunks[$number][0]), 'href' => $href($number + 1)]
                 : null,
         ];
+    }
+
+    /**
+     * Whether the sidebar leads to the page.
+     *
+     * @param  array<int, NavGroup>  $groups
+     */
+    private function isListed(array $groups, Page $page): bool
+    {
+        return array_any(
+            $groups,
+            fn (NavGroup $group): bool => array_any(
+                $group->getPages(),
+                fn (Page $listed): bool => ! $listed->isHidden() && $listed->getSlug() === $page->getSlug(),
+            ),
+        );
     }
 
     /**

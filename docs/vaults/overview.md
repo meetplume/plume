@@ -92,8 +92,8 @@ public function backLink(Request $request): ?array
 ```
 
 It receives the request, so the address can depend on the domain or the reader.
-It returns `null` by default: no link. Layouts without a sidebar (`page`, `blog`,
-`changelog`) show none.
+It returns `null` by default: no link. The `page` and `blog` layouts show none, and a
+`changelog` without a sidebar shows it in the header.
 
 ## Multiple vaults
 

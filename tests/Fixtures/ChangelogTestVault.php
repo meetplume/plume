@@ -6,6 +6,7 @@ namespace Tests\Fixtures;
 
 use Illuminate\Http\Request;
 use Meetplume\Plume\Language;
+use Meetplume\Plume\NavGroup;
 use Meetplume\Plume\Page;
 use Meetplume\Plume\Vault;
 
@@ -20,10 +21,18 @@ class ChangelogTestVault extends Vault
 
     protected string $layout = 'docs';
 
+    public function navigation(): array
+    {
+        return [
+            NavGroup::make('releases')->pages([
+                Page::make('changelog/index')->slug('changelog')->layout('changelog'),
+            ]),
+        ];
+    }
+
     public function pages(): array
     {
         return [
-            Page::make('changelog/index')->slug('changelog')->layout('changelog'),
             Page::make('months/index')->slug('months')->layout('changelog'),
             Page::make('monthly/index')->slug('monthly')->layout('changelog'),
             Page::make('notes')->layout('changelog'),
