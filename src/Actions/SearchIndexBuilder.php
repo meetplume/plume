@@ -16,7 +16,7 @@ final readonly class SearchIndexBuilder
      * alters the records for unchanged docs, so caches and ETags built by
      * an earlier release are dropped after an update.
      */
-    public const int INDEX_FORMAT = 2;
+    public const int INDEX_FORMAT = 3;
 
     public function __construct(
         private Vault $vault,
@@ -181,6 +181,11 @@ final readonly class SearchIndexBuilder
 
         $raw = (string) file_get_contents($filePath);
         $frontmatter = Frontmatter::parse($raw);
+
+        if (($frontmatter['search'] ?? true) === false) {
+            return null;
+        }
+
         $body = $this->stripFrontmatter($raw);
 
         return [

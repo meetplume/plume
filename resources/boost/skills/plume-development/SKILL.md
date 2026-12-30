@@ -100,6 +100,7 @@ group_label: Guides
 | `group_label`, `group_icon` | The group's label and Lucide icon (Auto discovery), read from the folder's first file: repeat them on each page. |
 | `layout`                    | A layout for this page only, such as `changelog`.                                                                |
 | `slug`, `hidden`            | Another URL segment; served but left out of the sidebar.                                                         |
+| `search`                    | `false` leaves the page out of the search but keeps it in the sidebar.                                           |
 | Any other key               | Free for `canSeePage()` (say `feature:` or `permission:`).                                                       |
 
 - A folder's `index.md`, or its `README.md` when it has no `index.md`, is the folder's page. The root one is the vault's home.

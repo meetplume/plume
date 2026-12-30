@@ -20,6 +20,20 @@ For each vault, Plume exposes a search index as JSON at:
 The index covers the vault's pages, and the in-browser search dialog queries it
 client-side — fast, and with no external service.
 
+## Leave a page out
+
+A page such as release notes can crowd the results. Set `search: false` in its
+frontmatter: it stays in the sidebar, and readers no longer find it by searching.
+
+```md
+---
+title: Release notes
+search: false
+---
+```
+
+A `hidden` page is already left out.
+
 ## Languages & versions
 
 When a vault uses [languages](/docs/navigation/languages) or

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 use Meetplume\Plume\Actions\SearchIndexBuilder;
 use Meetplume\Plume\Enums\Discovery;
+use Meetplume\Plume\NavGroup;
+use Meetplume\Plume\Page;
 use Meetplume\Plume\Vault;
 
 $fixturePath = __DIR__.'/../fixtures/search';
@@ -33,6 +35,16 @@ it('builds records for every non-hidden page', function () use ($fixturePath): v
 
     expect($records)->toHaveCount(3)
         ->and($slugs)->toContain('/', 'guides/deploy', 'guides/troubleshoot');
+});
+
+it('leaves out a page with search: false, and keeps it in the navigation', function () use ($fixturePath): void {
+    $vault = makeSearchVault($fixturePath);
+
+    $slugs = array_column(new SearchIndexBuilder($vault)->build(), 'slug');
+    $listed = array_map(fn (Page $page): string => $page->getSlug(), array_merge(...array_map(fn (NavGroup $group): array => $group->getPages(), $vault->resolveNavigation())));
+
+    expect($slugs)->not->toContain('guides/releases')
+        ->and($listed)->toContain('guides/releases');
 });
 
 it('uses frontmatter title when present', function () use ($fixturePath): void {
