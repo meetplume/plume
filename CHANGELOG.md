@@ -8,6 +8,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- A `changelog` page listed in the sidebar of a `docs`, `wiki` or `api` vault keeps that sidebar, with the tabs and versions. With `hidden: true`, or in another vault, it stays full width.
+
 ## [0.12.0] - 2026-12-30
 
 ### Added

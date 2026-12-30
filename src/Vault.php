@@ -234,6 +234,14 @@ class Vault
         return $this->layout;
     }
 
+    /**
+     * Whether the vault's own layout shows a sidebar.
+     */
+    public function hasSidebar(): bool
+    {
+        return in_array($this->getLayout(), ['docs', 'wiki', 'api'], true);
+    }
+
     public function getHome(): string
     {
         return $this->home ?? '/'.trim($this->prefix, '/');
