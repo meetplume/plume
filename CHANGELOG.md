@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 - A changelog page: the `changelog` layout on a folder's `index.md` gathers the other files of the folder, one per version or per month, latest first and ten per page. A file may hold several releases, each under a `## [1.1.0] - 2026-12-27` heading. The date and version stay beside the changes as the reader scrolls. With `?embed`, the page fits a "What's new" dialog.
 - `layout` in the frontmatter of a page, in Auto and Mapped discovery.
+- `search: false` in the frontmatter leaves a page out of the search and keeps it in the sidebar.
 
 ### Fixed
 
