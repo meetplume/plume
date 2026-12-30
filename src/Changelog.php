@@ -49,7 +49,7 @@ final readonly class Changelog
     {
         $raw = (string) file_get_contents($this->vault->resolveFilePath($page, $this->language, $this->version));
         $frontmatter = Frontmatter::parse($raw);
-        $date = self::date($frontmatter['date'] ?? null);
+        $date = $this->date($frontmatter['date'] ?? null);
         $version = $frontmatter['version'] ?? null;
         $title = $frontmatter['title'] ?? null;
 
@@ -71,7 +71,7 @@ final readonly class Changelog
     /**
      * The day of a frontmatter date: YAML reads an unquoted one as a timestamp.
      */
-    private static function date(mixed $date): ?string
+    private function date(mixed $date): ?string
     {
         if (is_int($date)) {
             return gmdate('Y-m-d', $date);
