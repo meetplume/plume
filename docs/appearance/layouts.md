@@ -31,7 +31,7 @@ Page::make('changelog')->layout('changelog');
 | `wiki`      |   ✓     |  ✓  | Wikis and knowledge bases. Sidebar and table of contents.       |
 | `api`       |   ✓     |  ✓  | API reference. Sidebar and table of contents.                   |
 | `blog`      |   —     |  —  | Blog posts. Shows the frontmatter `title`, `date` and `author`. |
-| `changelog` |   —     |  —  | Changelogs. Shows the `title` and `date`.                       |
+| `changelog` |   —     |  —  | Changelogs. One file per release, gathered on one page.         |
 
 ## Notes per layout
 
@@ -41,8 +41,9 @@ Page::make('changelog')->layout('changelog');
   [navigation](/docs/navigation/sidebar), a right-hand table of contents built from the
   page headings, previous/next links, and the tab/version/language switchers when those
   features are enabled.
-- **`blog`** and **`changelog`** read `date` (and `author` for blog) from
-  [frontmatter](/docs/authoring/frontmatter) and render a clean, prose-focused article.
+- **`blog`** reads `date` and `author` from [frontmatter](/docs/authoring/frontmatter)
+  and renders a clean, prose-focused article.
+- **`changelog`** gathers release notes on one page: see [Changelog](/docs/authoring/changelog).
 
 ::: tip
 Mix layouts within a single vault. Keep `docs` as the default, but give your landing

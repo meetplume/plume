@@ -31,6 +31,15 @@ class Frontmatter
     }
 
     /**
+     * The content without its frontmatter nor the `# ` title that opens it, for
+     * a layout that shows the title itself.
+     */
+    public static function withoutTitle(string $rawContent): string
+    {
+        return ltrim((string) preg_replace('/^#[ \t]+[^\r\n]*/', '', self::strip($rawContent), 1), "\r\n");
+    }
+
+    /**
      * The page's first `# ` heading, outside the frontmatter and code blocks:
      * the title of a file written without frontmatter.
      */

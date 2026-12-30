@@ -192,3 +192,13 @@ it('keeps index.md as the folder page when the folder also has a README.md', fun
     rmdir($basePath.'/notes');
     rmdir($basePath);
 });
+
+it('reads the layout of a page from its frontmatter, among those Plume ships', function (): void {
+    $layouts = [];
+
+    foreach (new FilesystemScanner(__DIR__.'/fixtures/changelog/en/months')->scanPages() as $page) {
+        $layouts[$page->key] = $page->getLayout();
+    }
+
+    expect($layouts)->toBe(['index' => 'changelog', '2026-11' => null, '2026-12' => null, 'quoted' => null]);
+});

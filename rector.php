@@ -12,7 +12,8 @@ return RectorConfig::configure()
         __DIR__.'/tests',
     ])
     ->withSkip([
-        AddOverrideAttributeToOverriddenMethodsRector::class,
+        // Gone from the recent versions of Rector, which refuse to skip a rule they do not have.
+        ...(class_exists(AddOverrideAttributeToOverriddenMethodsRector::class) ? [AddOverrideAttributeToOverriddenMethodsRector::class] : []),
         // Names the host's Inertia middleware, a package Plume does not depend on.
         StringClassNameToClassConstantRector::class => [__DIR__.'/src/PlumeConfiguration.php'],
     ])

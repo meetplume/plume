@@ -5,6 +5,8 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface PrevNextLink {
     label: string;
+    /** Above the label, instead of “Previous” or “Next”. */
+    caption?: string;
     href: string;
 }
 
@@ -12,14 +14,15 @@ export type DocsFooterProps = {
     text?: string;
     prev?: PrevNextLink | null;
     next?: PrevNextLink | null;
+    className?: string;
 };
 
-export function DocsFooter({ text, prev, next }: DocsFooterProps) {
+export function DocsFooter({ text, prev, next, className }: DocsFooterProps) {
     const t = useTexts();
     const site = usePage().props.site as { poweredBy?: boolean } | undefined;
 
     return (
-        <footer data-slot="docs-footer" className="mx-auto w-full max-w-full border-t border-border/40 py-8 lg:max-w-3xl">
+        <footer data-slot="docs-footer" className={cn('mx-auto w-full max-w-full border-t border-border/40 py-8 lg:max-w-3xl', className)}>
             {(prev || next) && (
                 <nav className="grid gap-4 pb-8 sm:grid-cols-2">
                     {prev && <PrevNextCard link={prev} direction="prev" />}
@@ -63,7 +66,7 @@ function PrevNextCard({ link, direction }: { link: PrevNextLink; direction: 'pre
         >
             <Chevron className="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-foreground" />
             <span className="flex min-w-0 flex-col gap-0.5">
-                <span className="text-sm text-muted-foreground">{t(isNext ? 'Next' : 'Previous')}</span>
+                <span className="text-sm text-muted-foreground">{link.caption ?? t(isNext ? 'Next' : 'Previous')}</span>
                 <span className="font-medium text-foreground">{link.label}</span>
             </span>
         </Link>

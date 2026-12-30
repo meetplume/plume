@@ -147,7 +147,7 @@ class ThemeConfig
      */
     public static function validCodeThemes(): array
     {
-        return array_map(fn (CodeTheme $theme) => $theme->value, CodeTheme::cases());
+        return array_map(fn (CodeTheme $theme): string => $theme->value, CodeTheme::cases());
     }
 
     /**

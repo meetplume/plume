@@ -138,6 +138,21 @@
     }
 }
 
+/* The groups of a release (Added, Fixed…) name its lists without competing with the release's own heading. */
+.plume-release .prose :where(h2, h3) {
+    margin: 2em 0 0.5em;
+    font-size: 0.875em;
+    font-weight: 400;
+    line-height: 1.75;
+    color: var(--muted-foreground);
+}
+.plume-release .prose > div > :first-child {
+    margin-top: 0;
+}
+.plume-release .prose > div > :last-child {
+    margin-bottom: 0;
+}
+
 /* An image for one color scheme only, marked as on GitHub: `![…](shot.png#gh-dark-mode-only)`. */
 html:not(.dark) img[src$='#gh-dark-mode-only'],
 html.dark img[src$='#gh-light-mode-only'] {

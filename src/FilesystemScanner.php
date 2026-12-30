@@ -10,6 +10,9 @@ use SplFileInfo;
 
 final readonly class FilesystemScanner
 {
+    /** The layouts Plume ships: another value of the `layout` key belongs to another tool. */
+    private const array LAYOUTS = ['page', 'docs', 'wiki', 'api', 'blog', 'changelog'];
+
     /**
      * @param  ?string  $fallbackBasePath  A folder whose files fill in the ones missing from `$basePath`
      *                                     (the default language, while a page is not translated yet).
@@ -241,6 +244,10 @@ final readonly class FilesystemScanner
 
         if (isset($frontmatter['hidden']) && $frontmatter['hidden'] === true) {
             $page->hidden();
+        }
+
+        if (in_array($frontmatter['layout'] ?? null, self::LAYOUTS, true)) {
+            $page->layout($frontmatter['layout']);
         }
 
         if ($this->fallbackLanguage !== null && ! str_starts_with($fullPath, $this->basePath.'/')) {

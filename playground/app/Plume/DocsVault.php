@@ -72,6 +72,7 @@ class DocsVault extends Vault
                     Page::make('authoring/frontmatter')->label('Frontmatter'),
                     Page::make('authoring/callouts')->label('Callouts'),
                     Page::make('authoring/landing-pages')->label('Landing Pages'),
+                    Page::make('authoring/changelog')->label('Changelog'),
                     Page::make('authoring/assets')->label('Images & Assets'),
                 ]),
 
