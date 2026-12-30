@@ -1,0 +1,1 @@
+import{c as t}from"./index-BP6kHCqz.js";import"./app-C9Bf9nR1.js";import"./react-Ba5Cz7M3.js";/* empty css            */import"./markdown-BESpOmNu.js";const o=[["path",{d:"m20 17-5-5 5-5",key:"30x0n2"}],["path",{d:"m4 17 5-5-5-5",key:"16spf4"}]],m=t("chevrons-right-left",o);export{o as __iconNode,m as default};
