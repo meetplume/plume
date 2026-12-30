@@ -25,6 +25,7 @@ class ChangelogTestVault extends Vault
         return [
             Page::make('changelog/index')->slug('changelog')->layout('changelog'),
             Page::make('months/index')->slug('months')->layout('changelog'),
+            Page::make('monthly/index')->slug('monthly')->layout('changelog'),
             Page::make('notes')->layout('changelog'),
         ];
     }

@@ -11,7 +11,7 @@ export interface ReleaseName {
 }
 
 export interface ChangelogRelease extends ReleaseName {
-    /** The anchor of the release: its file name. */
+    /** The anchor of the release: its file name, or its version in a file of several. */
     id: string;
     content: string;
     contentAssetBase: string;

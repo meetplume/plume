@@ -60,6 +60,32 @@ for monthly notes, `2026-12.md` with `title: December 2026` is enough.
 The page shows ten releases, then links to the older ones. The file name is the
 release's anchor: `/docs/changelog#1.1.0`.
 
+## Several releases in a file
+
+When you release often, keep one file per month and give each release a heading, as in
+[Keep a Changelog](https://keepachangelog.com):
+
+```md
+---
+title: December 2026
+---
+
+## [1.2.0] - 2026-12-27
+
+### Added
+
+- Import a project from a CSV file.
+
+## [1.1.1] - 2026-12-23
+
+### Fixed
+
+- The search finds accented words.
+```
+
+The page shows them as if each had its own file. The version, between brackets, is the
+anchor. Text above the first release is left out.
+
 ::: note
 - Files starting with `_` and subfolders are left out.
 - `canSeePage()` applies to each release.

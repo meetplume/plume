@@ -80,6 +80,20 @@ it('names a release without a date after its heading or its file', function (): 
         ->and($releases[1]['content'])->toBe("## Tasks\n\n- One list.\n");
 });
 
+it('splits a file into the releases it holds', function (): void {
+    $releases = changelogProps('/product/monthly')['releases'];
+
+    expect(array_column($releases, 'date', 'id'))->toBe([
+        'bbb1111' => '2026-12-27',
+        'ccc1111' => '2026-12-27',
+        'aaa1111' => '2026-11-30',
+    ])
+        ->and($releases[0]['title'])->toBeNull()
+        ->and($releases[0]['version'])->toBe('bbb1111')
+        ->and($releases[0]['content'])->toBe("## Added\n\n- Second of the day.\n\n```md\n## [1.0.0] - 2020-01-01\n~~~\n### Added\n```\n\n## Fixed\n\n- Search.\n")
+        ->and($releases[1]['content'])->toBe("## Added\n\n- First of the day.\n");
+});
+
 it('serves a changelog written in a single file as it is', function (): void {
     $props = changelogProps('/product/notes');
 

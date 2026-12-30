@@ -133,7 +133,7 @@ See [the setup](../getting-started/installation.md#requirements).
 
 ## Changelog
 
-A folder whose `index.md` has `layout: changelog` is a changelog: each other file of the folder is a release, latest `date` first, ten per page. A release takes a `version` and a `date`, or a `title` such as "December 2026" for monthly notes, then its changes under `## Added`, `## Fixed`… With Auto discovery, add `hidden: true` to the releases to keep them out of the sidebar. In Manual, set the layout on the page: `Page::make('changelog/index')->slug('changelog')->layout('changelog')`.
+A folder whose `index.md` has `layout: changelog` is a changelog: each other file of the folder is a release, latest `date` first, ten per page. A release takes a `version` and a `date`, or a `title` such as "December 2026" for monthly notes, then its changes under `## Added`, `## Fixed`… A file may also hold several releases (one file per month), each under a `## [1.1.0] - 2026-12-27` heading, with `### Added`, `### Fixed`… below. With Auto discovery, add `hidden: true` to the releases to keep them out of the sidebar. In Manual, set the layout on the page: `Page::make('changelog/index')->slug('changelog')->layout('changelog')`.
 
 ## Embedding a page in the app
 
